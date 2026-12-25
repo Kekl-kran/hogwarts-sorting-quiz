@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html data-page-node-id="rFWvLKV5ovKElkafaesGPl" lang="zh-CN">
+<head data-page-node-id="uXf5GqhZRDWkOJiahsIHr8">
+<script data-page-node-id="2HwIDzqghly6oUVc8K6TRZ" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="Mw0OaSYIAADcbApjn9pT9h" charset="UTF-8">
+<meta data-page-node-id="azjECgABpe6Vsl7ziVbWKY" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="NX47d1ar6vTe1ACSImKsLJ" content="#080605" name="theme-color">
+<title data-page-node-id="YZujJm8EAUrqSmn88tBkZH" data-pnid-children="KnltEuLw3sAXyraTaZiZ4n">分院测试</title>
+<style data-page-node-id="KVuW29O2FNwWjMhpZkm7xR" data-pnid-children="R62BmdoyfnQi2tj9khpb3f">
+/* ============================================================
+   字体预留：将 title.woff2 / text.woff2 放入 ./fonts/ 即自动启用
+   兜底顺序：英文 Georgia → 中文思源宋体 / 系统宋体
+   ============================================================ */
+@font-face {
+  font-family: "ArcaneTitle";
+  src: url("./fonts/title.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ArcaneText";
+  src: url("./fonts/text.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-title: "ArcaneTitle", Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-body:  "ArcaneText",  Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+
+  --ink-void:    #070605;
+  --ink-deep:    #120d09;
+  --ink-brown:   #231910;
+  --ink-panel:   rgba(13, 10, 8, .78);
+
+  --gold:        #c8a568;
+  --gold-soft:   #dfc496;
+  --gold-dim:    rgba(200, 165, 104, .26);
+  --gold-faint:  rgba(200, 165, 104, .11);
+  --gold-wash:   rgba(200, 165, 104, .07);
+
+  --text:        #e7dac0;
+  --text-soft:   #cbbca0;
+  --text-muted:  #9a8b72;
+
+  --cut:         15px;
+  --ease:        cubic-bezier(.4, 0, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: .025em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--ink-void);
+  background-image:
+    radial-gradient(ellipse 88% 68% at 50% 36%, var(--ink-brown) 0%, #171009 44%, #0a0705 78%, var(--ink-void) 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- 第 1 层：暗纹 + 细碎金色星点 ---------- */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 极淡的菱形暗纹 */
+.atmosphere__pattern {
+  position: absolute;
+  inset: -20%;
+  opacity: .55;
+  background-image:
+    repeating-linear-gradient(45deg,  rgba(200, 165, 104, .028) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(-45deg, rgba(200, 165, 104, .028) 0 1px, transparent 1px 46px),
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(0, 0, 0, .6) 100%);
+}
+
+.atmosphere__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 30%, rgba(0, 0, 0, .62) 100%);
+}
+
+.stars { position: absolute; inset: 0; }
+
+.star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--gold-soft);
+  opacity: var(--o);
+  box-shadow: 0 0 4px rgba(223, 196, 150, .35);
+  animation: twinkle var(--d) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: calc(var(--o) * .35); }
+  to   { opacity: var(--o); }
+}
+
+/* ---------- 舞台与切角复古边框 ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100dvh;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 细金色描边占位：内层与外层同切角，形成连续 1px 金线 */
+.frame {
+  --cut: 15px;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  max-height: 900px;
+  padding: 1px;
+  clip-path: polygon(
+    var(--cut) 0, calc(100% - var(--cut)) 0,
+    100% var(--cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--cut) 100%,
+    0 calc(100% - var(--cut)), 0 var(--cut)
+  );
+  background: linear-gradient(
+    165deg,
+    rgba(223, 196, 150, .62) 0%,
+    rgba(200, 165, 104, .24) 28%,
+    rgba(200, 165, 104, .16) 62%,
+    rgba(223, 196, 150, .52) 100%
+  );
+  box-shadow: 0 0 60px rgba(0, 0, 0, .7);
+}
+
+/* 替换真实边框素材时：给 .frame__inner 设置 background-image 即可 */
+.frame__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(
+    var(--cut) 0, calc(100% - var(--cut)) 0,
+    100% var(--cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--cut) 100%,
+    0 calc(100% - var(--cut)), 0 var(--cut)
+  );
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 24%, rgba(38, 27, 17, .72) 0%, rgba(13, 10, 8, .88) 66%, rgba(8, 6, 5, .94) 100%);
+}
+
+/* 内沿极细secondary线 */
+.frame__inner::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid rgba(200, 165, 104, .10);
+  clip-path: polygon(
+    11px 0, calc(100% - 11px) 0,
+    100% 11px, 100% calc(100% - 11px),
+    calc(100% - 11px) 100%, 11px 100%,
+    0 calc(100% - 11px), 0 11px
+  );
+}
+
+/* ---------- 第 3 层：下半部分低对比度透视棋盘格地面 ---------- */
+.frame__floor {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -2%;
+  height: 46%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .34;
+  transform: perspective(230px) rotateX(57deg);
+  transform-origin: bottom center;
+  background-image:
+    linear-gradient(45deg, rgba(138, 130, 116, .10) 25%, transparent 25%, transparent 75%, rgba(138, 130, 116, .10) 75%),
+    linear-gradient(45deg, rgba(138, 130, 116, .10) 25%, transparent 25%, transparent 75%, rgba(138, 130, 116, .10) 75%);
+  background-size: 46px 46px;
+  background-position: 0 0, 23px 23px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.75) 45%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.75) 45%, #000 100%);
+}
+
+.frame__floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8, 6, 5, .65), transparent 55%);
+}
+
+/* ---------- 第 4 层：装饰图片占位（class="decoration"） ---------- */
+/* 替换真实素材：为对应 .decoration 设置 background-image: url('./assets/...png');
+   background-size: contain; background-repeat: no-repeat; border: 0; 并按需调整尺寸 */
+.decoration {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background-color: rgba(200, 165, 104, .085);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(200, 165, 104, .055) 0 1px,
+    transparent 1px 7px
+  );
+  border: 1px solid rgba(200, 165, 104, .20);
+  box-shadow: inset 0 0 0 2px rgba(200, 165, 104, .035);
+}
+
+.decoration--top {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 22px;
+}
+
+.decoration--top-left {
+  top: 12px;
+  left: 12px;
+  width: 30px;
+  height: 30px;
+}
+
+.decoration--bottom-right {
+  bottom: 34px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+}
+
+/* ---------- 第 5 层：底部极细金色分割线 + 星芒 ---------- */
+.frame__divider {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  color: var(--gold);
+  opacity: .72;
+}
+
+.frame__divider::before,
+.frame__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 165, 104, .55));
+}
+.frame__divider::after {
+  background: linear-gradient(90deg, rgba(200, 165, 104, .55), transparent);
+}
+
+.frame__divider svg {
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+}
+
+/* ---------- 内容滚动区 ---------- */
+.frame__scroll {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 165, 104, .25) transparent;
+}
+.frame__scroll::-webkit-scrollbar { width: 3px; }
+.frame__scroll::-webkit-scrollbar-thumb { background: rgba(200, 165, 104, .25); }
+
+.screen {
+  display: none;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 66px 28px 62px;
+  opacity: 0;
+  transition: opacity .34s var(--ease);
+}
+.screen.is-active,
+.screen.is-leaving { display: flex; }
+.screen.is-active { opacity: 1; }
+.screen.is-leaving { opacity: 0; }
+
+/* ---------- 通用排版与按钮 ---------- */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--gold);
+  opacity: .6;
+  margin: 0 auto;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim));
+}
+.ornament-rule::after {
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+.ornament-rule svg { width: 8px; height: 8px; }
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  color: var(--gold-soft);
+  text-shadow: 0 0 20px rgba(200, 165, 104, .22);
+  letter-spacing: .24em;
+  text-indent: .24em;
+}
+
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  color: var(--text);
+  background: rgba(22, 16, 11, .66);
+  border: 1px solid rgba(200, 165, 104, .38);
+  border-radius: 1px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.btn:hover { border-color: rgba(223, 196, 150, .55); }
+.btn:active,
+.btn.is-pressed {
+  background: rgba(200, 165, 104, .14);
+  border-color: rgba(223, 196, 150, .72);
+  color: #f3e8d2;
+}
+.btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.btn:disabled { opacity: .32; cursor: default; border-color: var(--gold-faint); }
+
+/* ---------- 开始页 ---------- */
+#screen-start {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+.start__rule { margin-bottom: 30px; }
+.start__title {
+  font-size: clamp(30px, 8.6vw, 39px);
+  margin-bottom: 28px;
+}
+.start__body {
+  margin: 0 0 42px;
+  max-width: 310px;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  line-height: 2.15;
+  letter-spacing: .04em;
+  text-align: left;
+}
+.start__body p { margin: 0 0 3px; }
+.start__cta { max-width: 260px; }
+
+/* ---------- 答题页 ---------- */
+#screen-quiz { padding-top: 62px; }
+
+.quiz__head { flex: none; }
+.quiz__count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  color: var(--text-muted);
+}
+.quiz__count strong {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--gold-soft);
+  text-shadow: 0 0 12px rgba(200, 165, 104, .18);
+  letter-spacing: .08em;
+}
+.quiz__count .quiz__total { font-size: 12px; color: var(--text-muted); }
+
+.progress {
+  margin-top: 10px;
+  height: 2px;
+  background: rgba(200, 165, 104, .13);
+  overflow: hidden;
+}
+.progress__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(200, 165, 104, .5), var(--gold-soft));
+  box-shadow: 0 0 8px rgba(200, 165, 104, .3);
+  transition: width .36s var(--ease);
+}
+
+.quiz__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: opacity .24s var(--ease);
+}
+.quiz__body.is-fading { opacity: 0; }
+
+.quiz__question {
+  margin: 30px 0 22px;
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--text);
+  letter-spacing: .035em;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.option {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  min-height: 64px;
+  padding: 13px 14px;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.78;
+  letter-spacing: .025em;
+  color: var(--text-soft);
+  background: rgba(18, 13, 9, .62);
+  border: 1px solid rgba(200, 165, 104, .24);
+  border-radius: 1px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.option__letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--gold);
+  border: 1px solid rgba(200, 165, 104, .34);
+  transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease);
+}
+.option__text { flex: 1; }
+
+.option:hover { border-color: rgba(200, 165, 104, .42); }
+.option:active,
+.option.is-pressed {
+  background: rgba(200, 165, 104, .13);
+  border-color: rgba(223, 196, 150, .62);
+  color: #f2e7d0;
+}
+.option:active .option__letter,
+.option.is-pressed .option__letter {
+  background: rgba(200, 165, 104, .18);
+  border-color: rgba(223, 196, 150, .72);
+  color: #f3e6cc;
+}
+.option.is-selected {
+  border-color: rgba(200, 165, 104, .5);
+  background: rgba(200, 165, 104, .08);
+  color: var(--text);
+}
+.option:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+.quiz__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+.btn-back {
+  width: auto;
+  min-height: 40px;
+  padding: 6px 4px;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-indent: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+}
+.btn-back:hover:not(:disabled) { color: var(--text-soft); border-bottom-color: var(--gold-dim); }
+.btn-back:active:not(:disabled) { color: var(--gold-soft); background: transparent; }
+
+/* ---------- 结果页 ---------- */
+#screen-result { padding-top: 62px; }
+
+.result__crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--gold);
+  opacity: .7;
+}
+.result__crest svg { width: 26px; height: 26px; }
+
+.result__name {
+  font-size: clamp(28px, 8vw, 36px);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.result__en {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: .34em;
+  text-indent: .34em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.result__rule { margin-bottom: 28px; }
+
+.result__section { margin-bottom: 28px; }
+.result__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  color: var(--gold);
+}
+.result__label::before {
+  content: "";
+  width: 12px;
+  height: 1px;
+  background: var(--gold);
+  opacity: .7;
+}
+.result__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2.08;
+  letter-spacing: .03em;
+  color: var(--text-soft);
+  text-align: justify;
+}
+
+.result__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 12px;
+}
+.result__list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--text-soft);
+}
+.result__list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .82em;
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  opacity: .65;
+}
+
+.result__cta {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  max-width: 260px;
+  align-self: center;
+}
+
+/* 双引号内文字：斜体中文，字体保持不变 */
+.quote-italic { font-style: italic; }
+
+/* ---------- 等待页：复古沙漏 ---------- */
+#screen-wait {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hourglass {
+  position: relative;
+  width: 92px;
+  height: 148px;
+  margin: 0 auto 34px;
+  color: var(--gold);
+}
+
+.hourglass__cap {
+  position: absolute;
+  left: -7px;
+  right: -7px;
+  height: 8px;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(223, 196, 150, .5), rgba(64, 46, 28, .92) 48%, rgba(200, 165, 104, .32));
+  border: 1px solid rgba(200, 165, 104, .5);
+  border-radius: 1px;
+}
+.hourglass__cap--top { top: 0; }
+.hourglass__cap--bottom { bottom: 0; }
+
+.hourglass__post {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(200, 165, 104, .55), rgba(200, 165, 104, .18) 50%, rgba(200, 165, 104, .55));
+}
+.hourglass__post--l { left: 0; }
+.hourglass__post--r { right: 0; }
+
+.hourglass__chamber {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 66px;
+  overflow: hidden;
+}
+.hourglass__chamber--top {
+  top: 8px;
+  clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%);
+  background: linear-gradient(105deg, rgba(223, 196, 150, .08), rgba(200, 165, 104, .015) 55%, rgba(223, 196, 150, .06));
+}
+.hourglass__chamber--bottom {
+  bottom: 8px;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(105deg, rgba(223, 196, 150, .06), rgba(200, 165, 104, .015) 55%, rgba(223, 196, 150, .08));
+}
+
+.hourglass__sand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #e0c48d, #b08a4f);
+  opacity: .82;
+}
+.hourglass__sand--top {
+  height: 88%;
+  animation: sand-drain 14s linear infinite;
+}
+.hourglass__sand--bottom {
+  height: 3%;
+  border-radius: 50% 50% 0 0 / 6px 6px 0 0;
+  animation: sand-fill 14s linear infinite;
+}
+@keyframes sand-drain {
+  0%, 5%   { height: 88%; }
+  95%, 100% { height: 3%; }
+}
+@keyframes sand-fill {
+  0%, 5%   { height: 3%; }
+  95%, 100% { height: 76%; }
+}
+
+.hourglass__stream {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  height: 58px;
+  width: 1px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(224, 196, 141, .92) 0 4px, transparent 4px 9px);
+  background-size: 100% 18px;
+  animation: sand-stream .7s linear infinite;
+  opacity: .85;
+}
+@keyframes sand-stream {
+  from { background-position: 0 0; }
+  to   { background-position: 0 18px; }
+}
+
+.hourglass__outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wait__copy {
+  margin: 0 auto;
+  max-width: 300px;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  line-height: 2.15;
+  letter-spacing: .04em;
+  text-align: left;
+}
+
+/* 信封样式按钮 */
+.btn-envelope {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 252px;
+  max-width: 100%;
+  min-height: 68px;
+  margin: 34px auto 0;
+  padding: 24px 18px 14px;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(28, 20, 14, .88), rgba(14, 10, 7, .92));
+  border: 1px solid rgba(200, 165, 104, .42);
+  border-radius: 1px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.btn-envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+}
+.btn-envelope__seal {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%);
+  color: var(--gold-soft);
+  opacity: .82;
+  pointer-events: none;
+}
+.btn-envelope__text { position: relative; z-index: 1; }
+.btn-envelope:hover { border-color: rgba(223, 196, 150, .58); }
+.btn-envelope:active,
+.btn-envelope.is-pressed {
+  background: rgba(200, 165, 104, .14);
+  border-color: rgba(223, 196, 150, .75);
+  color: #f3e8d2;
+}
+.btn-envelope:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+@media (min-width: 500px) {
+  .result__list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-height: 700px) {
+  .screen { padding-top: 56px; padding-bottom: 54px; }
+  .start__rule { margin-bottom: 18px; }
+  .start__title { margin-bottom: 18px; }
+  .start__body { margin-bottom: 26px; }
+  .quiz__question { margin: 20px 0 16px; }
+  .options { gap: 8px; }
+  .option { min-height: 56px; padding: 10px 12px; }
+  .hourglass { margin-bottom: 22px; transform: scale(.88); transform-origin: bottom center; }
+  .btn-envelope { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .hourglass__sand--top, .hourglass__sand--bottom, .hourglass__stream { animation: none; }
+  .screen, .quiz__body, .btn, .btn-envelope, .option, .progress__fill { transition: none; }
+}
+</style>
+</head>
+<body data-page-node-id="rqanCHuVqzVVbRFWwUrJwd">
+
+<!--pnid:8F3uEYET6JlVcnDP3ZuxfW--><!-- 第 1 层：深黑到深棕径向渐变 + 暗纹 + 星点 -->
+<div data-page-node-id="ZICZwYRbjfOGJ3AIfVj6Xh" aria-hidden="true" class="atmosphere">
+  <div data-page-node-id="EsHLz6lp3AvoWAnd3HK3Vk" class="atmosphere__pattern"></div>
+  <div data-page-node-id="FXGQSoO6dErbJID5KNGgPa" class="stars" id="stars"></div>
+  <div data-page-node-id="mXu6eVvoiyBKUfKNVBVUgV" class="atmosphere__vignette"></div>
+</div>
+
+<main data-page-node-id="k2g5gBLmc7nY1Y1wjKuz4W" class="stage">
+  <div data-page-node-id="lj4tsGIwvuIlrByYrFvBdf" class="frame">
+    <div data-page-node-id="vB7Wi18fPN2R1GL9Lp86gZ" class="frame__inner">
+      <!--pnid:hgPjViXSTNjcqH5WCn3yVo--><!-- 第 3 层：低对比度透视棋盘格地面 -->
+      <div data-page-node-id="dxZ3Po4JgVdbeBGcUSi7gD" aria-hidden="true" class="frame__floor"></div>
+
+      <!--pnid:mp84uKdGHTs22ui7H7wR5P--><!-- 第 4 层：装饰图片占位 -->
+      <div data-page-node-id="5PPMB77gemudv4RAEFzPqg" aria-hidden="true" class="decoration decoration--top"></div>
+      <div data-page-node-id="HV4RYCy2Pn9YMW1DWNjUbA" aria-hidden="true" class="decoration decoration--top-left"></div>
+      <div data-page-node-id="punWl6ddLQvYj4r6Tatiz1" aria-hidden="true" class="decoration decoration--bottom-right"></div>
+
+      <!--pnid:yJhnuFQFbzJDxon38UF0mg--><!-- 第 5 层：底部极细金色分割线 + 星芒 -->
+      <div data-page-node-id="eh2ulyqL422I4gqCNHWRjA" aria-hidden="true" class="frame__divider">
+        <svg data-page-node-id="sCy8nnnxwVK2LoRdRFygZd" fill="currentColor" viewBox="0 0 12 12"><path data-page-node-id="W2y7ueypEmqXl5uGwhASCK" d="M6 0l.72 5.28L12 6l-5.28.72L6 12l-.72-5.28L0 6l5.28-.72z"/></svg>
+      </div>
+
+      <div data-page-node-id="gguYXhx24rFV6CLfR3k9DL" class="frame__scroll" id="scroll">
+
+        <!--pnid:NJxxatI9ac90UwVEH1hKpQ--><!-- 开始页 -->
+        <section data-page-node-id="hREbgHwQbh6NtL3RGhsNIK" aria-label="开始页" class="screen is-active" id="screen-start">
+          <div data-page-node-id="qLpitNJdjJpgF7m5L1sA58" aria-hidden="true" class="ornament-rule start__rule">
+            <svg data-page-node-id="9w2ByPfnfUmhisJSO6NutC" fill="currentColor" viewBox="0 0 12 12"><path data-page-node-id="2wvya2EtTMZQKU5MwTCPJG" d="M6 0l.72 5.28L12 6l-5.28.72L6 12l-.72-5.28L0 6l5.28-.72z"/></svg>
+          </div>
+          <h1 data-page-node-id="U7yOXyW1tQmwV6ko91EUOc" class="title start__title"><!--pnid:u7wV1saVJerRZkLZLBdHlj-->分院测试</h1>
+          <div data-page-node-id="K3y1ISCrR35Os78Na3WnvC" class="start__body">
+            <p data-page-node-id="E2PVZB5WPfVYvB02qte3Us"><!--pnid:5gwmW2H7Oi06zwwn3g41yi-->这里没有好坏的选择，每一个答案，只是映照你本身。</p>
+            <p data-page-node-id="kpr8FxjaDx98dbMQAOYbgA"><!--pnid:VQhOV2tBX5KnxS3xCtZsgS-->不必刻意迎合任何一种期待，跟随内心第一感受作答。</p>
+            <p data-page-node-id="EvJjR4ebRtWF2SO9gfqHPw"><!--pnid:MD41mjmlO4mwqiOW0ZitzK-->你的选择，将会指引你去往属于你的学院。</p>
+            <p data-page-node-id="5Fs7GJblvpuZ6t2GwcJj0z"><!--pnid:LC3tgNbL9f3E6CPt9mSn9z-->准备好了，就开始测试。</p>
+          </div>
+          <button data-page-node-id="QGnCreBwZvLQkPPartGJgN" class="btn start__cta" id="btn-start" type="button"><!--pnid:KgSq43gbuDh6qQ59HophsI-->开始测试</button>
+        </section>
+
+        <!--pnid:dkzZ9i2JokDQgj1VueNqGT--><!-- 答题页 -->
+        <section data-page-node-id="LBrAGjOXwmQVocLEZl6lpu" aria-label="答题页" class="screen" id="screen-quiz">
+          <div data-page-node-id="r9zTpmiolv4zNQ0IImCE40" class="quiz__head">
+            <div data-page-node-id="xzFsE6gFul0vbCRO2a0Tos" class="quiz__count">
+              <span data-page-node-id="AhQhe5pJnAUui9dC6nypGn"><!--pnid:IwiS0HGBXrBOM7TM9xEpP4-->第 <strong data-page-node-id="XTxm9eCMYEpVgOeW3ha6RD" id="q-index"><!--pnid:tFkyd7H6pOvEPxYT6z9ZoR-->1</strong> <span data-page-node-id="LxCYRgC4QpuIp8ff9Zm8pf" class="quiz__total"><!--pnid:pfjvEAnEtl3S1Lx3sLaeQo-->/ 12 题</span></span>
+              <span data-page-node-id="b49iX3SmKQtMD9FmrYxBNz" aria-hidden="true" class="quiz__total"><!--pnid:9E0MijPuK5MZ33M1fsLKFK-->✦</span>
+            </div>
+            <div data-page-node-id="yx9LMeU5ECCjd1T6nB4AkA" aria-valuemax="12" aria-valuemin="0" aria-valuenow="1" class="progress" id="progress" role="progressbar">
+              <div data-page-node-id="TD85EnxGI0mVvfaSVoyYkB" class="progress__fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div data-page-node-id="4aKFPIJ6felkpDSz0M0OJO" class="quiz__body" id="quiz-body">
+            <p data-page-node-id="CMozH6zWaC8P8siF5MuKKG" class="quiz__question" id="q-text"></p>
+            <div data-page-node-id="Ny56LIAor1qyYg98wx23xb" class="options" id="options"></div>
+          </div>
+
+          <div data-page-node-id="R1lM5ZpOeERbd99Ds9as7v" class="quiz__foot">
+            <button data-page-node-id="3r7WSH6hhKfhEdMxi8dwF2" class="btn btn-back" id="btn-back" type="button"><!--pnid:dhItc8QVX611kj4G3ZXREr-->← 上一题</button>
+          </div>
+        </section>
+
+        <!--pnid:antMGb1kdWhoda4llxdvyv--><!-- 等待页 -->
+        <section data-page-node-id="oJq4XWcLTPnYwG4aRORYGX" aria-label="等待页" class="screen" id="screen-wait">
+          <div data-page-node-id="mSe6RzpLoCBWjJ7pu8wfik" aria-hidden="true" class="hourglass">
+            <div data-page-node-id="EZUZesdpXGQVD6fS6fNxo6" class="hourglass__cap hourglass__cap--top"></div>
+            <div data-page-node-id="EPdoTjSpDHTeYrKgfxCYu3" class="hourglass__post hourglass__post--l"></div>
+            <div data-page-node-id="GAbPP3xpv1aiRWxnTyHga8" class="hourglass__post hourglass__post--r"></div>
+            <div data-page-node-id="qFRAojnzGiGQ7Dkr1hRRs3" class="hourglass__chamber hourglass__chamber--top">
+              <div data-page-node-id="uMLnfFE8dpdMLe3zP5fFpS" class="hourglass__sand hourglass__sand--top"></div>
+            </div>
+            <div data-page-node-id="6IGR2L6015fe2xR3kelo0h" class="hourglass__stream"></div>
+            <div data-page-node-id="H35KApfI8YjCQbNroaWT0J" class="hourglass__chamber hourglass__chamber--bottom">
+              <div data-page-node-id="Lw2FcH58G05jGWczAwpqoT" class="hourglass__sand hourglass__sand--bottom"></div>
+            </div>
+            <svg data-page-node-id="sh5cYVgBqoVATsE8ilg1ke" class="hourglass__outline" fill="none" preserveAspectRatio="none" viewBox="0 0 92 148">
+              <path data-page-node-id="1blNqeF99vOODCSsmTCoTZ" d="M 8 12 L 84 12 L 49 74 L 84 136 L 8 136 L 43 74 Z" stroke="rgba(200,165,104,.52)" stroke-width="1"/>
+              <path data-page-node-id="inNekyAknbLT8275QVnail" d="M 17 20 L 39 68 M 75 128 L 53 80" stroke="rgba(223,196,150,.16)" stroke-width="1"/>
+            </svg>
+            <div data-page-node-id="2gSEKN1oT1kpVtBeigWNUN" class="hourglass__cap hourglass__cap--bottom"></div>
+          </div>
+
+          <p data-page-node-id="xEsrdObqPPrkxhjLUz6H3q" class="wait__copy"><!--pnid:DakhZkdmTCT7AD6Rljz9co-->“<span data-page-node-id="VKS8rBNA79i8HmaWW3f1IU" class="quote-italic"><!--pnid:goeFg6ehc8CshE9i54CiPo-->沙漏静静流淌，时间正称量你的选择。<br data-page-node-id="pwlAOsZH4soIykVo6CPwtL"><!--pnid:XEmSC7dKYVJIQ8sQtfGMQP-->所有答案已经收束完毕，分院的判定正在成形。<br data-page-node-id="VfsuUZlReSt1BHfp2D0eTt"><!--pnid:VkvYSE4lOKkZY6eLRLGzZZ-->属于你的学院，就藏在这细沙落尽之后。</span><!--pnid:p7uvYLWfHAQIi8zrXot9Up-->”</p>
+
+          <button data-page-node-id="02HUTLETYdomBoYtsoVYJ4" class="btn-envelope" id="btn-reveal" type="button">
+            <svg data-page-node-id="31aCtpkgEOoay882haXWXB" aria-hidden="true" class="btn-envelope__flap" preserveAspectRatio="none" viewBox="0 0 252 30">
+              <path data-page-node-id="gVVZNJWpfcRx6oqVJMMXG1" d="M0 0 L252 0 L126 28 Z" fill="rgba(200,165,104,.08)" stroke="rgba(200,165,104,.38)" stroke-width="1"/>
+            </svg>
+            <svg data-page-node-id="o4TGRpc0YTjLFXx6F7ljz3" aria-hidden="true" class="btn-envelope__seal" fill="currentColor" viewBox="0 0 12 12">
+              <path data-page-node-id="M3OJt92qyAlEouaM1rADhC" d="M6 0l.72 5.28L12 6l-5.28.72L6 12l-.72-5.28L0 6l5.28-.72z"/>
+            </svg>
+            <span data-page-node-id="Zs3VACIn09RALOIaBtP5Jo" class="btn-envelope__text"><!--pnid:78b1nw1wXfXhe508aupksH-->揭晓我的归宿</span>
+          </button>
+        </section>
+
+        <!--pnid:r9hdyGOOiofvxfIOBo1GT5--><!-- 结果页 -->
+        <section data-page-node-id="jUvEwNcO30Rnk8Mv1BsnXE" aria-label="结果页" class="screen" id="screen-result">
+          <div data-page-node-id="OVZpFSorijPPXUdluGAjyy" aria-hidden="true" class="result__crest">
+            <svg data-page-node-id="h4Vp0kaDoocmUoKmAb7pD3" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+              <path data-page-node-id="0s8ONgHce3ywZWjpI15xc4" d="M12 1.5l2.4 7.1L21.5 11l-7.1 2.4L12 20.5l-2.4-7.1L2.5 11l7.1-2.4z"/>
+              <circle data-page-node-id="1RBzx13VM4NeWHapXdUagP" cx="12" cy="11" fill="currentColor" r="1.4" stroke="none"/>
+            </svg>
+          </div>
+          <h2 data-page-node-id="9SAmA3WQHj7ACt6Y0O4Dk3" class="title result__name" id="result-name"></h2>
+          <div data-page-node-id="BnLhhr1ITcMf9jsPhtPXf6" class="result__en" id="result-en"></div>
+          <div data-page-node-id="QbQ41Gws4yFRrtTCjZFbfv" aria-hidden="true" class="ornament-rule result__rule">
+            <svg data-page-node-id="jm160JNzbsVQDzPlMeXfjN" fill="currentColor" viewBox="0 0 12 12"><path data-page-node-id="e5JIKryUulfEhhQyIDG54w" d="M6 0l.72 5.28L12 6l-5.28.72L6 12l-.72-5.28L0 6l5.28-.72z"/></svg>
+          </div>
+
+          <div data-page-node-id="CAlAARTlgIq48b4J9KeaC8" class="result__section">
+            <h3 data-page-node-id="q5cwqzF2xqDA30UU1YbjXQ" class="result__label" id="result-dean-title"></h3>
+            <p data-page-node-id="N3EaTyEzuq0rz5V1InPiGP" class="result__text" id="result-dean"></p>
+          </div>
+          <div data-page-node-id="joAvtD2PTqxu5CAx997fGc" class="result__section">
+            <h3 data-page-node-id="jpH5awktGdESLNKZ9MTwcS" class="result__label" id="result-prefect-title"></h3>
+            <p data-page-node-id="gULr0UmWP5J8VdckhozEa3" class="result__text" id="result-prefect"></p>
+          </div>
+          <div data-page-node-id="i2FViAYzmnnEZijYMB5Dfy" class="result__section">
+            <h3 data-page-node-id="5OX3IIdfowomQ2p9ogmq16" class="result__label"><!--pnid:C6kVjwllo4WbOieYcD78bS-->原著中知名人物</h3>
+            <ul data-page-node-id="P1NcJdeIU7vspuMpRuPmYI" class="result__list" id="result-notables"></ul>
+          </div>
+
+          <button data-page-node-id="UpMg4X6nf2P4I3kgtNBHJf" class="btn result__cta" id="btn-restart" type="button"><!--pnid:tow72w76v1YcAls2FRWqSr-->重新测试</button>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<script data-page-node-id="bAgoVMsUZeMkOclu5Z6uQt" data-pnid-children="QHSaHz2uyP8dyjeGvCkX0M">
+(function () {
+  "use strict";
+
+  /* ---------- 星点生成 ---------- */
+  (function makeStars() {
+    const host = document.getElementById("stars");
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 54; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      const size = (Math.random() < .78 ? 1 : 2) + "px";
+      s.style.setProperty("--s", size);
+      s.style.setProperty("--o", (.16 + Math.random() * .42).toFixed(2));
+      s.style.setProperty("--d", (3.2 + Math.random() * 4.6).toFixed(2) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 6).toFixed(2) + "s");
+      s.style.left = (Math.random() * 100).toFixed(2) + "%";
+      s.style.top = (Math.random() * 100).toFixed(2) + "%";
+      frag.appendChild(s);
+    }
+    host.appendChild(frag);
+  })();
+
+  /* ---------- 题目数据 ---------- */
+  const QUESTIONS = [
+    {
+      q: "深夜走过古堡走廊，一扇锁着的门后传来很轻的声音，像是在叫你的名字，锁已经松了。你最先在意的是：",
+      A: "去冒险吧 — 门后有没有人正等着回应…？",
+      B: "这扇门是谁锁的，又为什么偏偏在这时松动？",
+      C: "声音真的是从从门后冒出来的吗？",
+      D: "嗯？有人需要帮助吗？"
+    },
+    {
+      q: "你得到一段没人能证实的线索，它可能改变一件你很在意的事，也可能只是误导。你会：",
+      A: "顺着当下最强烈的感应往前走，我才是命运的先知",
+      B: "重新梳理这段线索中涉及到的人或事",
+      C: "持续保持怀疑，做好两手准备",
+      D: "先找相关的人聊聊，看有没有新的发现"
+    },
+    {
+      q: "一个雨天，你突然有一整个下午都空着，没有任务，也没人找你。你更可能：",
+      A: "临时出门，挑一条从没走过的路",
+      B: "找个舒服的角落（茶馆，宿舍公共区等），看周围人来来往往",
+      C: "翻到一直没看完的东西，琢磨一个小问题",
+      D: "随手做点小事，也许会有人因此受到帮助"
+    },
+    {
+      q: "团队要做一个决定，大家争了很久，没有绝对正确的答案，时间也快到了。你心里更倾向于：",
+      A: "先选一个能立刻动起来的大方向，之后再修正",
+      B: "找到能把各方条件拼起来的那条路",
+      C: "将争议点一条条理清后再做取舍",
+      D: "先透彻了解每个人的观点"
+    },
+    {
+      q: "你最常被别人误解的一点是：",
+      A: "他们以为我什么都不怕，其实我只是不想一直停在原地",
+      B: "他们以为我很难靠近，其实我只是不习惯把所有想法摊开",
+      C: "他们以为我想太多，其实我只是不想凭一时感觉下结论",
+      D: "他们以为我总是很随和，其实我也有不肯让步的节奏"
+    },
+    {
+      q: "如果可以拥有一种能力，但它只是让日常生活更顺手，不是用来赢过谁，你会选：",
+      A: "需要站出来的时候，能稳稳说出自己的声音",
+      B: "一眼看见一件事里真正关键的那一步",
+      C: "在脑子里把一团乱的信息迅速理顺",
+      D: "察觉到身边人情绪里很细微的变化"
+    },
+    {
+      q: "你很尊敬的人说了一句明显有漏洞的话，在场很多人都在点头。你会：",
+      A: "用尽量平和的方式，当场说出自己的疑惑",
+      B: "先记下来，等合适的时候再私下确认",
+      C: "先自己推一遍，分清是语境问题还是真的说错了",
+      D: "看看其他人是不是也觉得不对，再决定要不要开口"
+    },
+    {
+      q: "旅行到一个陌生小镇，天快黑了，地图也不太准。你会：",
+      A: "凭感觉往有灯光和人声的地方走",
+      B: "先找个高处或显眼标记，在心里把路线定下来",
+      C: "停下来重新对照信息，弄清楚自己到底在哪",
+      D: "问问本地人，顺便找个能安心落脚的地方"
+    },
+    {
+      q: "一件你投入很久的事，最后没有达到预期。你最先做的是：",
+      A: "歇一会儿，然后想想下一次怎么再试",
+      B: "看看哪些条件没到位，换一条路径",
+      C: "回看自己整个过程是否走偏",
+      D: "先和朋友一起吃顿饭吐槽吧！"
+    },
+    {
+      q: "你梦见自己站在雾里，前面分出好几条路。醒来以后，你记得最清楚的会是：",
+      A: "自己最后有没有试着探索",
+      B: "在最后有什么遗憾",
+      C: "这里是哪儿，我为什么会在这儿",
+      D: "路上有没有同行人"
+    },
+    {
+      q: "朋友来找你吐槽一件事，但你心里清楚，对方其实也有一点责任。你的第一反应是：",
+      A: "先站在ta这边，帮亲不帮理",
+      B: "帮ta想清楚接下来该怎么做",
+      C: "等情绪过去，再一起把前因后果捋顺",
+      D: "先问ta现在难不难受，再谈谁对谁错"
+    },
+    {
+      q: "如果只能给一年后的自己留一句话，最接近你的是：",
+      A: "先完成，再完美",
+      B: "我心匪石，不可转也",
+      C: "多问一句为什么，答案可能完全不一样",
+      D: "走慢一点也没关系，细水长流"
+    }
+  ];
+
+  /* ---------- 学院结果数据 ---------- */
+  const HOUSES = {
+    Gryffindor: {
+      name: "格兰芬多",
+      en: "Gryffindor",
+      deanTitle: "来自学院院长的贺词",
+      dean: "“恭喜你。分院帽已经作出判断，你将进入格兰芬多。这里不要求你永远无所畏惧，也不要求你从不犹豫。它所看重的，是你在看清风险之后，仍愿意守住自己认为正确的事。请记住，勇气并不等于鲁莽，坚定也不等于拒绝倾听。从今晚起，你的选择、你的克制，以及你如何对待身边的人，都将成为这个学院的一部分。欢迎回家。”",
+      prefectTitle: "来自现级长的祝贺",
+      prefect: "“你好，我是格兰芬多的级长。真的很高兴见到你。刚开始不用逼自己立刻表现得多么了不起，适应城堡、课程和新的伙伴才是第一件事。公共休息室在塔楼上面，晚上会有点凉，记得带上外套。遇到拿不准的事，可以来找我，也可以直接找任何一位学长学姐。我们不保证每个人都很会安慰人，但不会让你一个人。晚安，新生。”",
+      notables: [
+        "戈德里克·格兰芬多（学院创始人）", "阿不思·邓布利多", "米勒娃·麦格", "哈利·波特",
+        "赫敏·格兰杰", "罗恩·韦斯莱", "纳威·隆巴顿", "西里斯·布莱克", "莱姆斯·卢平",
+        "韦斯莱一家（亚瑟、莫丽、比尔、查理、珀西、弗雷德、乔治、金妮）", "鲁伯·海格"
+      ]
+    },
+    Slytherin: {
+      name: "斯莱特林",
+      en: "Slytherin",
+      deanTitle: "来自学院院长的贺词",
+      dean: "“祝贺你，斯莱特林。不要把这里理解成一个只属于某一类人的地方。这个学院真正看重的，是一个人是否清楚自己想要什么，是否愿意为此认真准备，以及在通往目标的路上能否保持判断。聪明、决心与抱负本身并无过错，真正需要警惕的，是为了赢而牺牲诚实与他人。你的天赋和野心，今后都要由你自己承担。欢迎来到斯莱特林。”",
+      prefectTitle: "来自现级长的祝贺",
+      prefect: "“恭喜，我是这里的级长。先别被其他学院的玩笑影响，也不用急着证明自己。地牢的公共休息室很安静，适合看书，也适合安静地观察周围。课程、魁地奇和学院积分都值得认真对待，但你不必为了迎合任何人而改变自己。有规则不清楚，或者和室友相处遇到麻烦，都可以来找我。好好休息，明天还有很长的路要走。”",
+      notables: [
+        "萨拉查·斯莱特林（学院创始人）", "霍拉斯·斯拉格霍恩", "西弗勒斯·斯内普",
+        "德拉科·马尔福", "梅林", "菲尼亚斯·奈杰勒斯·布莱克", "布莱克部分家族成员"
+      ]
+    },
+    Ravenclaw: {
+      name: "拉文克劳",
+      en: "Ravenclaw",
+      deanTitle: "来自学院院长的贺词",
+      dean: "“恭喜你，进入拉文克劳。这里欢迎提问，也欢迎不同寻常的思路。但知识并不只是记住答案，更意味着愿意承认自己可能出错，愿意重新审视已经相信的一切。请不要把好奇变成傲慢，也不要让思考成为回避行动的借口。图书馆、教室与塔楼里的公共休息室，都会为你留下位置。愿你始终保有追问的耐心。欢迎。”",
+      prefectTitle: "来自现级长的祝贺",
+      prefect: "“恭贺，我是拉文克劳的级长，欢迎你的加入。进入这里不代表你必须永远成绩第一，也不代表你不能有奇怪的爱好。公共休息室在塔楼顶端，门上的鹰状门环会出一些问题，答不出来也不用觉得丢脸，有时候我们自己也会被难住。图书馆的使用规则我之后会告诉你。如果想找个人讨论一个没什么用但很有趣的想法，随时可以来。”",
+      notables: [
+        "罗伊纳·拉文克劳（学院创始人）", "菲留斯·弗立维", "卢娜·洛夫古德",
+        "佩内洛·克里瓦特", "罗伯特·希利尔德", "莫宁·麦朵。"
+      ]
+    },
+    Hufflepuff: {
+      name: "赫奇帕奇",
+      en: "Hufflepuff",
+      deanTitle: "来自学院院长的祝贺",
+      dean: "“恭喜你，孩子，赫奇帕奇欢迎你。这里并不要求你成为最耀眼的那一个。它所珍视的，是耐心、诚实、责任，以及日复一日把事情做好的能力。忠诚也不意味着盲目附和，更不是永远把自己放在最后。你要学会照顾别人，也要学会照顾自己。无论别人是否看见，认真对待每一件小事，本身就有价值。欢迎回家。”",
+      prefectTitle: "现级长的祝贺",
+      prefect: "“你好！我是赫奇帕奇的级长，真替你高兴。厨房走廊旁边的木桶就是公共休息室入口，敲错了可能会被浇醋，第一次来紧张很正常。这里最舒服的地方是，你不用时时刻刻证明自己。草药课、作业，或者只是想找个人一起去厨房拿点吃的，都可以叫上我们。有什么不习惯的，直接说就好。”",
+      notables: [
+        "赫尔加·赫奇帕奇（学院创始人）", "波莫娜·斯普劳特", "塞德里克·迪戈里",
+        "尼法朵拉·唐克斯", "纽特·斯卡曼德", "汉娜·艾博",
+        "贾斯廷·芬列里", "苏珊·博恩斯", "厄尼·麦克米兰。"
+      ]
+    }
+  };
+
+  const LETTER_TO_HOUSE = { A: "Gryffindor", B: "Slytherin", C: "Ravenclaw", D: "Hufflepuff" };
+  const LETTERS = ["A", "B", "C", "D"];
+
+  /* ---------- 状态与元素 ---------- */
+  const scrollEl = document.getElementById("scroll");
+  const screens = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    wait: document.getElementById("screen-wait"),
+    result: document.getElementById("screen-result")
+  };
+  const quizBody = document.getElementById("quiz-body");
+  const qIndexEl = document.getElementById("q-index");
+  const qTextEl = document.getElementById("q-text");
+  const optionsEl = document.getElementById("options");
+  const progressEl = document.getElementById("progress");
+  const progressFill = document.getElementById("progress-fill");
+  const btnBack = document.getElementById("btn-back");
+
+  let current = 0;          // 当前题号 0..11
+  let answers = new Array(QUESTIONS.length).fill(null);
+  let busy = false;
+
+  /* ---------- 页面淡入淡出 ---------- */
+  function showScreen(name) {
+    const next = screens[name];
+    const active = document.querySelector(".screen.is-active");
+    if (active === next) return;
+    if (!active) {
+      next.classList.add("is-active");
+      scrollEl.scrollTop = 0;
+      return;
+    }
+    busy = true;
+    active.classList.remove("is-active");
+    active.classList.add("is-leaving");
+    window.setTimeout(function () {
+      active.classList.remove("is-leaving");
+      void next.offsetWidth;
+      next.classList.add("is-active");
+      scrollEl.scrollTop = 0;
+      busy = false;
+    }, 200);
+  }
+
+  /* ---------- 渲染题目 ---------- */
+  function renderQuestion(index, animate) {
+    const item = QUESTIONS[index];
+    const paint = function () {
+      current = index;
+      qIndexEl.textContent = String(index + 1);
+      progressFill.style.width = ((index + 1) / QUESTIONS.length * 100).toFixed(2) + "%";
+      progressEl.setAttribute("aria-valuenow", String(index + 1));
+      qTextEl.textContent = item.q;
+
+      optionsEl.textContent = "";
+      LETTERS.forEach(function (letter) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option" + (answers[index] === letter ? " is-selected" : "");
+        btn.setAttribute("aria-label", letter + "：" + item[letter]);
+        btn.dataset.letter = letter;
+
+        const badge = document.createElement("span");
+        badge.className = "option__letter";
+        badge.textContent = letter;
+
+        const body = document.createElement("span");
+        body.className = "option__text";
+        body.textContent = item[letter];
+
+        btn.appendChild(badge);
+        btn.appendChild(body);
+        btn.addEventListener("click", function () { choose(letter, btn); });
+        optionsEl.appendChild(btn);
+      });
+
+      btnBack.disabled = (index === 0);
+      quizBody.classList.remove("is-fading");
+      scrollEl.scrollTop = 0;
+    };
+
+    if (animate) {
+      quizBody.classList.add("is-fading");
+      window.setTimeout(paint, 150);
+    } else {
+      paint();
+    }
+  }
+
+  /* ---------- 选择答案 ---------- */
+  function choose(letter, btn) {
+    if (busy) return;
+    busy = true;
+    answers[current] = letter;
+    btn.classList.add("is-pressed");
+
+    window.setTimeout(function () {
+      btn.classList.remove("is-pressed");
+      if (current < QUESTIONS.length - 1) {
+        renderQuestion(current + 1, true);
+        window.setTimeout(function () { busy = false; }, 160);
+      } else {
+        showScreen("wait");
+        window.setTimeout(function () { busy = false; }, 220);
+      }
+    }, 220);
+  }
+
+  /* ---------- 计分与结果 ---------- */
+  function pickHouse() {
+    const tally = { Gryffindor: 0, Slytherin: 0, Ravenclaw: 0, Hufflepuff: 0 };
+    answers.forEach(function (letter) {
+      if (letter && tally[LETTER_TO_HOUSE[letter]] !== undefined) {
+        tally[LETTER_TO_HOUSE[letter]]++;
+      }
+    });
+    const max = Math.max.apply(null, Object.keys(tally).map(function (k) { return tally[k]; }));
+    const tied = Object.keys(tally).filter(function (k) { return tally[k] === max; });
+    return HOUSES[tied[Math.floor(Math.random() * tied.length)]];
+  }
+
+  /* 双引号内文字以斜体中文呈现，字体不变 */
+  function setQuotedText(el, text) {
+    el.textContent = "";
+    if (text.charAt(0) === "“" && text.charAt(text.length - 1) === "”") {
+      el.appendChild(document.createTextNode("“"));
+      const italic = document.createElement("span");
+      italic.className = "quote-italic";
+      italic.textContent = text.slice(1, -1);
+      el.appendChild(italic);
+      el.appendChild(document.createTextNode("”"));
+    } else {
+      el.textContent = text;
+    }
+  }
+
+  function showResult() {
+    const house = pickHouse();
+    document.getElementById("result-name").textContent = house.name;
+    document.getElementById("result-en").textContent = house.en;
+    document.getElementById("result-dean-title").textContent = house.deanTitle;
+    setQuotedText(document.getElementById("result-dean"), house.dean);
+    document.getElementById("result-prefect-title").textContent = house.prefectTitle;
+    setQuotedText(document.getElementById("result-prefect"), house.prefect);
+
+    const list = document.getElementById("result-notables");
+    list.textContent = "";
+    house.notables.forEach(function (name) {
+      const li = document.createElement("li");
+      li.textContent = name;
+      list.appendChild(li);
+    });
+    showScreen("result");
+    window.setTimeout(function () { busy = false; }, 220);
+  }
+
+  /* ---------- 流程控制 ---------- */
+  function startQuiz() {
+    if (busy) return;
+    answers = new Array(QUESTIONS.length).fill(null);
+    renderQuestion(0, false);
+    showScreen("quiz");
+  }
+
+  document.getElementById("btn-start").addEventListener("click", startQuiz);
+  document.getElementById("btn-restart").addEventListener("click", startQuiz);
+  document.getElementById("btn-reveal").addEventListener("click", function () {
+    if (busy) return;
+    showResult();
+  });
+
+  btnBack.addEventListener("click", function () {
+    if (busy || current === 0) return;
+    renderQuestion(current - 1, true);
+  });
+
+  /* 键盘辅助：1-4 / A-D 选择，← 上一题 */
+  document.addEventListener("keydown", function (e) {
+    if (!screens.quiz.classList.contains("is-active") || busy) return;
+    const key = e.key.toUpperCase();
+    if (LETTERS.indexOf(key) !== -1) {
+      const btn = optionsEl.querySelector('[data-letter="' + key + '"]');
+      if (btn) choose(key, btn);
+    } else if (e.key === "ArrowLeft" && current > 0) {
+      renderQuestion(current - 1, true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
